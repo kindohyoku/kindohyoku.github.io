@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLASP: Continuity-Linked Authoring of Shot Plans Under Film Production Change</title>
+<meta name="description" content="A 3D workspace for revising camera positions and shot plans as production changes. Donghyuk Kim and Kyung Hoon Hyun, CHI 2027.">
+<link rel="stylesheet" href="clasp.css">
+</head>
+<body>
+<main>
+<header>
+<p class="venue">ACM CHI 2027</p>
+<h1>CLASP<span>Continuity-Linked Authoring of Shot Plans<br> Under Film Production Change</span></h1>
+<p class="authors"><a href="https://kindohyoku.github.io/">Donghyuk Kim</a> &nbsp; <a href="https://kyunghoonhyun.com/">Kyung Hoon Hyun</a></p>
+<p class="affiliation">Design AI Lab, Hanyang University</p>
+</header>
+<figure>
+<a href="teaser.webp" aria-label="Enlarge the overview"><img src="teaser.webp" fetchpriority="high" width="2107" height="855" alt="A camera moves through a 3D set beside two versions of a four-shot edit and a preview of the revised close-up."></a>
+<figcaption>Swapping shots 03 and 04 changes the cut into shot 04. The director can see the new continuity constraints while moving camera 04.</figcaption>
+</figure>
+<section>
+<h2>Abstract</h2>
+<p>A delay on set can force a director to drop a shot. Two shots that were never meant to cut together now share a cut, even though neither camera has moved.</p>
+<p>CLASP links the shooting schedule, the edit, and camera placement in a 3D workspace. As filmmakers revise a plan, the system tracks which shots will appear next to each other. It marks camera positions that would violate the 180° or 30° rule for those cuts.</p>
+<p>In a study with twelve film and video practitioners, participants reported less uncertainty about overlooking continuity issues when the regions were visible. The number of violations did not differ significantly between conditions.</p>
+</section>
+<section>
+<h2>Continuity across a cut</h2>
+<p>The 180° rule helps preserve screen direction. The 30° rule helps avoid a jump cut between similar views of the same subject. CLASP shows both constraints in the set as <em>Prospective Continuity Space</em> (PCS).</p>
+<figure class="example">
+<fieldset>
+<legend>Compare the three stages of the continuity sequence</legend>
+<label><input type="radio" name="cut" value="0" checked>Original edit</label>
+<label><input type="radio" name="cut" value="1">Drop B</label>
+<label><input type="radio" name="cut" value="2">Move C</label>
+</fieldset>
+<a href="adjacency.webp" aria-label="Open the full continuity sequence" class="diagram"><canvas width="680" height="540" hidden aria-hidden="true"></canvas><img src="adjacency.webp" width="2142" height="752" alt="Camera positions relative to two actors and the action axis."></a>
+<figcaption aria-live="polite"><span>Shot B separates A and C in the original edit. The shaded half of the set marks the opposite side of the action axis.</span></figcaption>
+</figure>
+</section>
+<section>
+<h2>Shot planning and camera placement</h2>
+<p>The crew can shoot a scene in a different order from the one the audience sees. The plan view keeps both orders available. When the director adjusts a camera, the editor displays the preceding and following shots in the cut.</p>
+<figure>
+<a href="workspace.webp" aria-label="Enlarge the workspace"><img src="workspace.webp" loading="lazy" width="2107" height="1087" alt="CLASP plan view and blocking editor on the left, with neighboring shots, 3D camera controls and a viewfinder on the right."></a>
+<figcaption>The plan view (A–D), scene and blocking editor (E–F), and camera workspace (G–L).</figcaption>
+</figure>
+</section>
+<section>
+<h2>Storyboards from the User Study</h2>
+<p>The following storyboards were revised by three film and video practitioners using CLASP during the user study. All three participants worked from the same initial twelve-shot plan.</p>
+<div id="storyboards" hidden>
+<div class="screening" role="group" aria-label="Storyboard viewer">
+<div class="scenes" role="group" aria-label="Select a participant"></div>
+<div id="methods" aria-live="polite"></div>
+<div class="views">
+<div class="screen">
+<button aria-label="Previous shot" data-delta="-1">‹</button>
+
+<img loading="lazy" class="still" width="703" height="405" alt="">
+<button aria-label="Next shot" data-delta="1">›</button>
+</div>
+<div class="set">
+<div class="stage">
+<canvas id="model" aria-hidden="true"></canvas><canvas id="markers" role="img" aria-label="Camera placement and actor blocking"></canvas>
+</div>
+<div class="angle"><button id="draft" aria-pressed="false">Plan</button><button id="orbit" aria-pressed="true">3D</button><button id="overhead" aria-pressed="false">Top view</button></div>
+</div>
+</div>
+<div class="readout"><button id="play">▶ Play</button><button id="raw" aria-pressed="false">Show 3D render</button><span id="lens"></span><output aria-live="polite"></output></div>
+<div class="rows"></div>
+<aside id="commentary" hidden><small>07 → 08 &nbsp;·&nbsp; 180° crossing</small><strong>P08</strong> kept the crossing to better convey the character’s emotions.<span>Post-task questionnaire · paraphrased</span></aside>
+</div>
+<p class="note">Select a numbered camera or a storyboard frame to jump to that shot. Drag to rotate the set. The animated camera connects saved shot positions over pre-rendered views of the set.</p>
+
+</div>
+</section>
+</main>
+<footer><a href="https://kindohyoku.github.io/#research">Donghyuk Kim</a><a href="https://designai.hanyang.ac.kr/">Design AI Lab</a></footer>
+<dialog aria-label="Full figure">
+<button type="button" aria-label="Close figure">×</button>
+<div><img alt=""></div>
+</dialog>
+<script>
+const captions = [
+  document.querySelector('.example span').textContent,
+  'Removing B creates a direct cut from A to C. Camera C now falls inside the striped 30° region for A.',
+  'Moving the camera to C′ takes it outside the striped region. The director can keep the two-shot sequence.'
+];
+const diagram = document.querySelector('.diagram');
+const source = diagram.querySelector('img');
+const panel = diagram.querySelector('canvas');
+const ctx = panel.getContext('2d');
+
+// The printed panels have unequal gutters. Use a common coordinate system
+// for the set and actors, revealing only the areas affected by each edit.
+function showCut() {
+  const step = Number(document.querySelector('input:checked').value);
+  ctx.clearRect(0, 0, panel.width, panel.height);
+  // All windows are in the same 680 × 540 viewport. The original
+  // print layout also moves the two actors slightly between panels.
+  function layer(offset, windowPath) {
+    ctx.save();
+    ctx.translate(-45, -120);
+    ctx.clip(new Path2D(windowPath));
+    ctx.drawImage(source, -offset, 0);
+    ctx.restore();
+  }
+  layer(1374, 'M45 215 H165 V120 H605 V215 H725 V660 H45 Z');
+  if (step < 2) {
+    // Cameras B and C, including the annotations below the action axis.
+    layer(step === 0 ? 0 : 681, 'M200 417 H310 V465 H360 V483 H468 V372 H609 V571 H600 V612 H565 V635 H470 V634 H312 V603 H200 Z');
+  } else {
+    layer(681, "M313 350 H357 V504 H313 Z");
+  }
+  if (step < 2) layer(681, "M289 350 H357 V526 H289 Z");
+  if (step === 1) {
+    layer(681, 'M446 349 L550 211 H567 Q682 296 686 487 L682 504 L456 476 L446 451 Z');
+  }
+  layer(0, 'M404 335 H451 V460 H404 Z');
+  document.querySelector('.example span').textContent = captions[step];
+}
+source.decode().then(() => {
+  showCut();
+  panel.hidden = false;
+  document.querySelector('fieldset').addEventListener('change', showCut);
+  document.documentElement.classList.add('interactive');
+}).catch(() => { panel.hidden = true; });
+
+const viewer = document.querySelector('dialog');
+if (viewer.showModal) {
+  const full = viewer.querySelector('img');
+  for (const link of document.querySelectorAll('figure a')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      full.src = link.querySelector('img').src;
+      full.alt = link.querySelector('img').alt;
+      viewer.showModal();
+      viewer.querySelector('div').scrollTo(0, 0);
+    });
+  }
+  viewer.onclick = () => viewer.close();
+}
+</script>
+<script src="stage.js"></script>
+<script src="storyboards.js"></script>
+</body>
+</html>
