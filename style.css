@@ -80,3 +80,5 @@ footer{color:#666}
 @media(orientation:landscape) and (max-height:600px){
   #film-player{width:min(calc((90dvh - 68px)*16/9),calc(100vw - 32px))}
 }
+
+#research .entry strong{font-weight:700}
