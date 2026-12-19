@@ -36,4 +36,6 @@ header>h1{grid-column:1/-1;grid-row:1}.intro-copy{grid-column:1;grid-row:2}.prof
 
 .earlier-films{margin-top:16px;border-top:1px solid #e5e5e5;padding-top:10px}.earlier-films summary{cursor:pointer;font-size:15px;font-weight:500}.earlier-films summary span{font-size:13px;color:#666;font-weight:400;margin-left:10px}.earlier-content{padding-top:16px}.earlier-films summary:focus-visible{outline:2px solid #28579b;outline-offset:4px}
 
-@media(max-width:640px){#research .text-entry{grid-template-columns:1fr;gap:4px}}
+#research .visual{aspect-ratio:16 / 9;overflow:hidden}
+#research .visual img{object-fit:cover}
+#fit-for-whom .visual img{object-position:44% center}
