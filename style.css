@@ -39,3 +39,44 @@ header>h1{grid-column:1/-1;grid-row:1}.intro-copy{grid-column:1;grid-row:2}.prof
 #research .visual{aspect-ratio:16 / 9;overflow:hidden}
 #research .visual img{object-fit:cover}
 #fit-for-whom .visual img{object-position:44% center}
+
+/* Research preview and system theme */
+.research-preview{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.contribution{font-size:12px;color:#666;margin-left:10px}
+:root{color-scheme:light dark}
+footer{color:#666}
+@media (prefers-color-scheme:dark){
+  body,.skip{color:#ececef;background:#111214}
+  a{color:#99c6ff}
+  .venue{color:#dedfe2}
+  .year,time,.label,.nav-label,.cv-entry-meta,.cv-year,.cv-entry p.scholarship,
+  .additional-research summary span,.earlier-films summary span,.entry p.description,
+  .entry p.authorship,footer,.note{color:#b9bbc3}
+  .contribution{color:#b9bbc3}
+  h2,.additional-research,.additional-content article+article,.earlier-films,.other-work,footer{border-color:#3e4045}
+  a:focus-visible,button:focus-visible,summary:focus-visible,.additional-research summary:focus-visible,.earlier-films summary:focus-visible{outline-color:#99c6ff}
+}
+@media(max-width:640px){
+  header{display:block}
+  header::after{display:block}
+  .intro-copy{display:contents}
+  .intro-copy .affiliation{padding-right:0;min-height:0}
+  .profile-photo{float:right;width:76px;height:86px;margin:2px 0 8px 15px}
+  .intro-copy>p{font-size:16px;line-height:1.48}
+  nav,.links{gap:16px}
+  nav a,.links a{display:inline-flex;align-items:center;min-height:32px}
+  summary{min-height:32px;padding:5px 0}
+  .entry p,.news li,.cv-entry p{font-size:14px;line-height:1.45}
+  .entry h3{font-size:16px}
+  .cv-section>h3{margin-bottom:0}
+  .cv-section{gap:8px}
+  .player-close{min-width:40px;min-height:40px}
+}
+@media(max-width:520px){
+  #research .entry,#films .entry{grid-template-columns:1fr;gap:10px;margin-bottom:24px}
+  #research .entry .visual,#films .entry .visual{width:100%;max-width:none}
+  .film-preview img{aspect-ratio:16/9}
+}
+@media(orientation:landscape) and (max-height:600px){
+  #film-player{width:min(calc((90dvh - 68px)*16/9),calc(100vw - 32px))}
+}
