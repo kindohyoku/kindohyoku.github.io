@@ -100,7 +100,6 @@ html:has(#atlas[open]){overflow:hidden}
 }
 #atlas .film-like svg{width:17px;height:17px;stroke-width:1.65}
 #atlas .film-like:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--blue)}
-#atlas .film-like[aria-pressed=true]{cursor:default}
 #atlas .film-like[aria-pressed=true] svg{fill:currentColor;fill-opacity:.22}
 #atlas .film-like[aria-busy=true]{cursor:progress}
 #atlas .film-like output{font:inherit;min-width:1ch}

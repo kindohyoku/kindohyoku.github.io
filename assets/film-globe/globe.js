@@ -1,4 +1,4 @@
-import {likeButton} from "./likes.js"
+import {likeButton} from "./likes.js?v=2"
 import {geoOrthographic, geoPath, geoGraticule10, geoDistance, mesh, map, borders} from './map.js'
 import films from './films.js'
 import links from './links.js'

@@ -19,7 +19,7 @@ export function likeButton(title) {
   const key = 'kdh_globe_79c2_' + id
   if (!counters.has(key)) counters.set(key, {})
   const state = counters.get(key)
-  try { state.liked ||= localStorage.getItem(key) === '1' } catch {}
+  try { state.liked = localStorage.getItem(key) === '1' } catch {}
 
   const button = document.createElement('button')
   button.type = 'button'
@@ -32,12 +32,12 @@ export function likeButton(title) {
     const label = state.failed ? 'Count unavailable' : state.count == null ? 'Loading' :
       state.count + (state.count === 1 ? ' like' : ' likes')
     button.title = state.failed ? 'Count unavailable. Click to retry.' :
-      (state.liked ? 'Liked' : 'Like') + ' · ' + title
+      (state.liked ? 'Remove like' : 'Like') + ' · ' + title
     button.setAttribute('aria-label', button.title + ', ' + label)
     button.setAttribute('aria-pressed', !!state.liked)
     button.setAttribute('aria-busy', !!state.busy)
-    button.setAttribute('aria-disabled', !!(state.busy || (state.liked && !state.failed)))
-    button.lastElementChild.textContent = state.failed ? '–' : state.count ?? '…'
+    button.setAttribute('aria-disabled', !!state.busy)
+    button.lastElementChild.textContent = state.failed ? '–' : state.count || ''
   }
 
   async function update(action) {
@@ -46,12 +46,23 @@ export function likeButton(title) {
     state.failed = false
     state.render()
     try {
-      state.count = await request(action, key)
-      state.updated = Date.now()
-      if (action === 'hit') {
-        state.liked = true
-        try { localStorage.setItem(key, '1') } catch {}
+      // Keep the original totals. Separate increments avoid overwriting concurrent votes.
+      const undoKey = key + '_undo'
+      if (action === 'get') {
+        const [likes, undos] = await Promise.all([request('get', key), request('get', undoKey)])
+        state.count = Math.max(0, likes - undos)
+      } else {
+        const undo = action === 'undo'
+        const other = await request('get', undo ? key : undoKey)
+        const total = await request('hit', undo ? undoKey : key)
+        state.count = Math.max(0, undo ? other - total : total - other)
+        state.liked = !undo
+        try {
+          if (undo) localStorage.removeItem(key)
+          else localStorage.setItem(key, '1')
+        } catch {}
       }
+      state.updated = Date.now()
     } catch {
       state.failed = true
     } finally {
@@ -62,7 +73,10 @@ export function likeButton(title) {
 
   button.onclick = () => {
     if (state.failed) update('get')
-    else if (!state.liked) update('hit')
+    else {
+      try { state.liked = localStorage.getItem(key) === '1' } catch {}
+      update(state.liked ? 'undo' : 'hit')
+    }
   }
   state.render()
   // Avoid requests for countries skipped while stepping through the list.
