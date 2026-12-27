@@ -258,6 +258,7 @@ export default [
     "Canada",
     -105.0,
     55.0,
+    "Videodrome|David Cronenberg|1983",
     "Incendies|Denis Villeneuve|2010",
     "Mommy|Xavier Dolan|2014"
   ],

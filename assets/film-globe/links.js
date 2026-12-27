@@ -84,6 +84,7 @@ export default {
   "Time of the Gypsies": "https://letterboxd.com/film/time-of-the-gypsies/",
   "No Man's Land": "https://letterboxd.com/film/no-mans-land-2001/",
   "The Holy Mountain": "https://letterboxd.com/film/the-holy-mountain/",
+  "Videodrome": "https://letterboxd.com/film/videodrome/",
   "Incendies": "https://letterboxd.com/film/incendies/",
   "Mommy": "https://letterboxd.com/film/mommy-2014/",
   "The Battle of Algiers": "https://letterboxd.com/film/the-battle-of-algiers/",
