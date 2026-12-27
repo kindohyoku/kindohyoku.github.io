@@ -14,8 +14,8 @@ async function request(action, key) {
   return count
 }
 
-export function likeButton(title) {
-  const id = Array.from(new TextEncoder().encode(title), b => b.toString(16).padStart(2,'0')).join('')
+export function likeButton(title, identity = title) {
+  const id = Array.from(new TextEncoder().encode(identity), b => b.toString(16).padStart(2,'0')).join('')
   const key = 'kdh_globe_79c2_' + id
   if (!counters.has(key)) counters.set(key, {})
   const state = counters.get(key)

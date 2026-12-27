@@ -1,4 +1,5 @@
-import {likeButton} from "./likes.js?v=2"
+import {showPicks} from "./picks.js"
+import {likeButton} from "./likes.js?v=3"
 import {geoOrthographic, geoPath, geoGraticule10, geoDistance, mesh, map, borders} from './map.js'
 import films from './films.js'
 import links from './links.js'
@@ -72,6 +73,7 @@ function show(i){
   row.append(likeButton(title))
   return row
  }))
+ showPicks(d.name,d.items)
  draw()
 }
 function go(i){
@@ -188,7 +190,7 @@ cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=end
 cv.onpointerleave=hide
 sel.onchange=()=>go(+sel.value)
 $('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
-dlg.onkeydown=e=>{if(e.target!==sel&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}}
+dlg.onkeydown=e=>{if(e.target!==sel&&e.target.tagName!=="INPUT"&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}}
 $('close').onclick=()=>dlg.close()
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 function open(){dlg.showModal();dlg.focus();index=-1;show(0);resize()}
