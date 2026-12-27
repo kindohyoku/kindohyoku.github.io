@@ -1,5 +1,6 @@
 import {geoOrthographic, geoPath, geoGraticule10, geoDistance, mesh, map, borders} from './map.js'
 import films from './films.js'
+import links from './links.js'
 const $=id=>document.getElementById(id), dlg=$('atlas'),cv=$('earth'),ctx=cv.getContext('2d'),sel=$('places')
 const lines=mesh(map,map.objects.land),grid=geoGraticule10(),p=geoOrthographic().precision(.32),path=geoPath(p,ctx)
 const data=films.map(([name,x,y,...items])=>({name,xy:[x,y],items}))
@@ -42,6 +43,15 @@ function resize(){
  p.translate([cx,cy]).scale(size/2-6)
  draw()
 }
+function externalLink(text,url,label=text){
+ const a=document.createElement('a')
+ a.href=url
+ a.target='_blank'
+ a.rel='noopener noreferrer'
+ a.textContent=text
+ a.setAttribute('aria-label',label+' (opens in a new tab)')
+ return a
+}
 function show(i){
  if(index===i)return
  index=i;sel.value=i
@@ -49,7 +59,14 @@ function show(i){
  $('atlas-films').replaceChildren(...d.items.map((entry,j)=>{
   const [title,director,year]=entry.split('|'),row=document.createElement('li')
   for(const [tag,t] of [['span','0'+(j+1)],['cite',title],['small',director+'  ·  '+year]]){
-   const el=document.createElement(tag);el.textContent=t;row.append(el)
+   const el=document.createElement(tag)
+   if(tag==='cite' && links[title]){
+    const label=title==='Twin Peaks'?'Twin Peaks, original series':title
+    el.append(externalLink(title,links[title],label))
+   }else if(tag==='small' && title==='Twin Peaks'){
+    el.append(director+'  ·  1990–1991, ',externalLink('2017','https://www.imdb.com/title/tt4093826/','Twin Peaks: The Return, 2017'))
+   }else el.textContent=t
+   row.append(el)
   }
   return row
  }))

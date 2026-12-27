@@ -1,3 +1,5 @@
+@font-face{font-family:Afacad;src:url('./afacad.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+#atlas,#atlas button,#atlas option{font-family:Afacad,sans-serif}
 footer{align-items:center;gap:6px 12px}footer a{margin-left:auto}
 #launch,#atlas button{color:inherit;border:0;background:none;cursor:pointer;padding:0;width:38px;height:38px;display:grid;place-items:center}
 #launch{margin-right:-9px}#launch:hover,#atlas button:hover{color:#367bce}
@@ -15,12 +17,12 @@ footer{align-items:center;gap:6px 12px}footer a{margin-left:auto}
 #atlas label{position:relative;display:flex;align-items:center;width:fit-content;gap:11px}
 #atlas label svg{width:17px;color:var(--muted)}
 #atlas label:focus-within{outline:2px solid var(--blue)}
-#places{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;font:16px Arial}
-#name{font:normal clamp(30px,4vw,40px)/1.18 'Times New Roman',serif;letter-spacing:-.035em}
+#places{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;font:16px Afacad,sans-serif}
+#name{font:normal clamp(30px,4vw,40px)/1.18 Afacad,sans-serif;letter-spacing:-.035em}
 #atlas-films{list-style:none;margin:19px 0 0;padding:0}
 #atlas-films li{border-top:1px solid var(--rule);display:grid;grid-template-columns:32px 1fr;align-items:baseline;gap:3px 0;padding:16px 0}
 #atlas-films li span{font-size:12px;color:var(--blue);font-variant-numeric:tabular-nums}
-#atlas-films cite{font:normal 18px/1.3 futura-pt,Arial,sans-serif}
+#atlas-films cite{font:normal 18px/1.3 Afacad,sans-serif}
 #atlas-films small{grid-column:2;color:var(--muted);font-size:14px}
 #atlas .bottom{border-top:1px solid var(--rule);padding-top:8px;font-size:13px;color:var(--muted)}
 #atlas .side{gap:6px;margin-right:-8px;color:var(--blue)}
@@ -41,9 +43,9 @@ footer{align-items:center;gap:6px 12px}footer a{margin-left:auto}
 #atlas:focus{outline:none}
 #atlas .viewport{position:relative;margin:0;min-width:0;justify-self:center;width:100%}
 #atlas #earth{width:100%}
-#hint{position:absolute;z-index:2;pointer-events:none;background:#21242a;color:white;font:13px/1.2 Arial,sans-serif;padding:5px 8px;border-radius:3px;white-space:nowrap}
+#hint{position:absolute;z-index:2;pointer-events:none;background:#21242a;color:white;font:13px/1.2 Afacad,sans-serif;padding:5px 8px;border-radius:3px;white-space:nowrap}
 #atlas .zoom{position:absolute;display:flex;bottom:2px;right:0;border:1px solid var(--rule);background:#fffffff5;border-radius:20px;align-items:center}
-#atlas .zoom button{font:18px Arial;width:32px;height:32px;border-radius:50%}
+#atlas .zoom button{font:18px Afacad,sans-serif;width:32px;height:32px;border-radius:50%}
 #atlas .zoom button:disabled{opacity:.3;cursor:default}
 
 #atlas label{max-width:100%}#atlas label svg{flex-shrink:0}
@@ -78,6 +80,15 @@ footer{align-items:center;gap:6px 12px}footer a{margin-left:auto}
 #atlas .zoom button{width:40px;height:40px;font-size:20px}
 #atlas .zoom{border-radius:22px}
 @media(max-width:380px){#atlas.expanded .bar{font-size:clamp(12px,3.7vw,14px);padding-inline:12px}#atlas #close{flex-shrink:0}}
-#atlas .bar>div{font:normal clamp(20px,2.1vw,24px)/1.15 'Times New Roman',serif;letter-spacing:-.025em}
+#atlas .bar>div{font:normal clamp(20px,2.1vw,24px)/1.15 Afacad,sans-serif;letter-spacing:-.025em}
+
+#atlas #name{font-weight:500;letter-spacing:-.022em}
+#atlas .bar>div{font-weight:500;letter-spacing:-.012em}
+#atlas-films a{color:inherit;text-decoration:none;padding-right:1em;position:relative}
+#atlas-films a::after{content:"";position:absolute;right:.08em;bottom:.27em;width:.72em;height:.72em;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3 M4 3h9v9' fill='none' stroke='black' stroke-width='1.45'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0}
+#atlas-films a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+#atlas-films a:is(:hover,:focus-visible)::after{opacity:1}
+#atlas-films small a{text-decoration:underline;text-underline-offset:.15em}
+@media(hover:none),(pointer:coarse),(max-width:700px){#atlas-films a::after{opacity:.7}}
 
 html:has(#atlas[open]){overflow:hidden}
