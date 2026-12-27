@@ -119,9 +119,23 @@
 <script>
 (() => {
  const launch = document.getElementById('launch');
+ const globeStatus = document.createElement('span');
+ globeStatus.setAttribute('role', 'status');
+ globeStatus.hidden = true;
+ launch.before(globeStatus);
  async function openGlobe() {
-  const globe = await import('./assets/film-globe/globe.js');
-  globe.openGlobe();
+  if (launch.hasAttribute('aria-busy')) return;
+  launch.setAttribute('aria-busy', 'true');
+  globeStatus.hidden = true;
+  try {
+   const globe = await import('./assets/film-globe/globe.js');
+   globe.openGlobe();
+  } catch {
+   globeStatus.textContent = 'Couldn’t load the globe. Refresh the page to try again.';
+   globeStatus.hidden = false;
+  } finally {
+   launch.removeAttribute('aria-busy');
+  }
  }
  launch.addEventListener('click', openGlobe);
  function openFromLink() {
