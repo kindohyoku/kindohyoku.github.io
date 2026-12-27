@@ -1,3 +1,4 @@
+import {likeButton} from "./likes.js"
 import {geoOrthographic, geoPath, geoGraticule10, geoDistance, mesh, map, borders} from './map.js'
 import films from './films.js'
 import links from './links.js'
@@ -68,6 +69,7 @@ function show(i){
    }else el.textContent=t
    row.append(el)
   }
+  row.append(likeButton(title))
   return row
  }))
  draw()
@@ -189,7 +191,7 @@ $('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
 dlg.onkeydown=e=>{if(e.target!==sel&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}}
 $('close').onclick=()=>dlg.close()
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
-function open(){dlg.showModal();dlg.focus();show(0);resize()}
+function open(){dlg.showModal();dlg.focus();index=-1;show(0);resize()}
 export function openGlobe(){if(dlg.open)return;zoom=1;lon=116;lat=25;open()}
 dlg.onclose=()=>{
  if(location.hash==='#films-around-the-world')history.replaceState(null,'',location.pathname+location.search)

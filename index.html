@@ -16,7 +16,7 @@
 
     <meta name="description" content="Donghyuk Kim — research in human–computer interaction, computational cinematography, and computer graphics, with selected film work.">
 <link rel="stylesheet" href="style.css?v=20261219-authors">
-<link rel="stylesheet" href="assets/film-globe/globe.css?v=links1"></head><body><a class="skip" href="#main">Skip to content</a><main id="main" class="page">
+<link rel="stylesheet" href="assets/film-globe/globe.css?v=likes1"></head><body><a class="skip" href="#main">Skip to content</a><main id="main" class="page">
 <header><h1>kim donghyuk</h1><img class="profile-photo" src="donghyuk.png" alt="Donghyuk Kim with a camera" width="112" height="126"><div class="intro-copy"><p class="affiliation">I'm a master's student in the <a href="https://designai.hanyang.ac.kr/">Design AI Lab</a> at Hanyang University, advised by <a href="https://kyunghoonhyun.com/">Kyung Hoon Hyun</a>.</p>
 <p>My research lies at the intersection of <strong>human–computer interaction, computational cinematography, and computer graphics</strong>. I develop computational tools that help creators translate artistic intentions into practical decisions in filmmaking and spatial design.</p>
 <p>Alongside my research, I maintain an active filmmaking practice, drawing on my background in film and design. My <a href="#films">film work</a> is regularly featured at international festivals.</p>
@@ -102,10 +102,10 @@
 
                 </section>
 
-<footer><span>© 2026 Donghyuk Kim · Last updated: Dec. 2026</span><a href="mailto:oververitas@gmail.com">oververitas@gmail.com</a><button type="button" id="launch" aria-label="Films Around the World" aria-haspopup="dialog" title="Films Around the World"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.2Q12 9 20 6.2M4 17.8Q12 15 20 17.8"/></svg></button></footer></main>
-<dialog class="expanded" id="atlas" aria-label="Films Around the World">
+<footer><span>© 2026 Donghyuk Kim · Last updated: Dec. 2026</span><a href="mailto:oververitas@gmail.com">oververitas@gmail.com</a><button type="button" id="launch" aria-label="Around the World" aria-haspopup="dialog" title="Around the World"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.2Q12 9 20 6.2M4 17.8Q12 15 20 17.8"/></svg></button></footer></main>
+<dialog class="expanded" id="atlas" aria-label="Around the World">
 <div>
-<div class="bar"><div>Films Around the World</div><button id="close" aria-label="Close" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="bar"><div>Around the World</div><button id="close" aria-label="Close" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div class="layout">
 <section class="viewport"><canvas id="earth" aria-label="Rotating globe. Use the menu to browse films."></canvas><div id="hint" hidden></div>
 <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div></section>
@@ -128,7 +128,7 @@
   launch.setAttribute('aria-busy', 'true');
   globeStatus.hidden = true;
   try {
-   const globe = await import('./assets/film-globe/globe.js?v=links1');
+   const globe = await import('./assets/film-globe/globe.js?v=likes1');
    globe.openGlobe();
   } catch {
    globeStatus.textContent = 'Couldn’t load the globe. Refresh the page to try again.';
